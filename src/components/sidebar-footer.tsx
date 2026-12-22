@@ -48,6 +48,10 @@ export function PoweredBy({ className = "px-1" }: { className?: string }) {
         >
           Mailflare v{packageJson.version}
         </a>
+        {" · "}
+        <a href="https://github.com/mdnadeemraza1/mailflare" target="_blank" className="hover:underline text-neutral-500" rel="noreferrer">
+          Modified source
+        </a>
       </p>
 	);
 }

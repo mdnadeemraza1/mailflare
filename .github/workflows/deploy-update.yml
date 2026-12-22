@@ -78,6 +78,10 @@ jobs:
             git show "HEAD:mailflare.config.json" > "${RUNNER_TEMP}/mailflare.config.json"
           fi
           git read-tree --reset -u "${upstream_ref}"
+          # Fork change: put this fork's edits back on the new tree. An edit that no longer fits stops the update here.
+          git checkout HEAD -- .github/fork
+          node .github/fork/apply.mjs
+          git add --update
           if [ -f "${RUNNER_TEMP}/mailflare.config.json" ]; then
             cp "${RUNNER_TEMP}/mailflare.config.json" mailflare.config.json
             git add mailflare.config.json

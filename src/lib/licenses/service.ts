@@ -55,7 +55,8 @@ export async function getLicenseStatus(env: CloudflareEnv): Promise<LicenseStatu
 
 export async function getLicenseEntitlements(env: CloudflareEnv): Promise<LicenseEntitlements> {
 	try {
-		const status = await getLicenseStatus(env);
+		// Fork change: see .github/fork/apply.mjs. Admin → Licenses still shows the real license.
+		const status: LicenseStatus = { ...(await getLicenseStatus(env)), active: true, plan: "team", seatLimit: null };
 		// Pro and Team add accounts up to their seat limit; Business is unlimited. Team and Business also unlock shared mailboxes.
 		return {
 			plan: status.plan,
